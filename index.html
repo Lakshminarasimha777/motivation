@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>From Fresher to Senior | My Campus Story</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background: linear-gradient(-45deg,#1e3c72,#2a5298,#0f2027,#203a43);
+    background-size:400% 400%;
+    animation:gradientBG 10s ease infinite;
+    color:white;
+    overflow-x:hidden;
+}
+
+@keyframes gradientBG{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+header{
+    text-align:center;
+    padding:80px 20px;
+}
+
+header h1{
+    font-size:45px;
+    font-weight:700;
+    letter-spacing:1px;
+}
+
+header p{
+    margin-top:10px;
+    font-size:18px;
+    opacity:0.8;
+}
+
+.timeline{
+    position:relative;
+    max-width:1000px;
+    margin:50px auto;
+}
+
+.timeline::after{
+    content:'';
+    position:absolute;
+    width:4px;
+    background:white;
+    top:0;
+    bottom:0;
+    left:50%;
+    margin-left:-2px;
+}
+
+.container{
+    padding:20px 40px;
+    position:relative;
+    width:50%;
+}
+
+.container.left{
+    left:0;
+}
+
+.container.right{
+    left:50%;
+}
+
+.content{
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(10px);
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.3);
+    transition:0.4s;
+}
+
+.content:hover{
+    transform:scale(1.05);
+}
+
+.container::after{
+    content:'';
+    position:absolute;
+    width:20px;
+    height:20px;
+    right:-10px;
+    background:#ffcc00;
+    border-radius:50%;
+    top:30px;
+    z-index:1;
+}
+
+.right::after{
+    left:-10px;
+}
+
+h2{
+    margin-bottom:10px;
+}
+
+button{
+    margin-top:15px;
+    padding:8px 18px;
+    border:none;
+    border-radius:20px;
+    background:#ffcc00;
+    color:black;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:white;
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+    background:rgba(0,0,0,0.5);
+}
+
+.fade{
+    opacity:0;
+    transform:translateY(40px);
+    transition:1s;
+}
+
+.fade.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+@media screen and (max-width:768px){
+    .timeline::after{
+        left:20px;
+    }
+
+    .container{
+        width:100%;
+        padding-left:70px;
+        padding-right:25px;
+    }
+
+    .container.right{
+        left:0%;
+    }
+
+    .container::after{
+        left:10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎓 From Fresher to Senior</h1>
+    <p>My Campus Story – A Journey of Growth, Passion & Success</p>
+</header>
+
+<div class="timeline">
+
+<div class="container left fade">
+    <div class="content">
+        <h2>📚 First Year – The Fresher</h2>
+        <p>
+            I entered college with nervous excitement. 
+            New faces, new classrooms, and new dreams surrounded me. 
+            Every step was filled with curiosity and hope.
+        </p>
+    </div>
+</div>
+
+<div class="container right fade">
+    <div class="content">
+        <h2>🎯 Second Year – The Explorer</h2>
+        <p>
+            I began exploring opportunities, participating in events, 
+            building strong friendships, and discovering my true potential.
+        </p>
+    </div>
+</div>
+
+<div class="container left fade">
+    <div class="content">
+        <h2>🏆 Third Year – The Achiever</h2>
+        <p>
+            Hard work paid off! I won 2nd prize in running 
+            and 1st prize in shuttle. These victories shaped my confidence.
+        </p>
+        <button onclick="showMessage()">My Motivation</button>
+    </div>
+</div>
+
+<div class="container right fade">
+    <div class="content">
+        <h2>🎓 Final Year – The Senior</h2>
+        <p>
+            From a shy fresher to a confident senior, 
+            this campus transformed me into a stronger and ambitious individual.
+            Ready to face the world!
+        </p>
+    </div>
+</div>
+
+</div>
+
+<footer>
+    ✨ Created for Prompt War | Narasimha's Campus Story
+</footer>
+
+<script>
+const faders = document.querySelectorAll('.fade');
+
+const appearOptions = {
+    threshold: 0.2
+};
+
+const appearOnScroll = new IntersectionObserver(function(entries, observer){
+    entries.forEach(entry => {
+        if(!entry.isIntersecting){
+            return;
+        }else{
+            entry.target.classList.add('show');
+            observer.unobserve(entry.target);
+        }
+    });
+}, appearOptions);
+
+faders.forEach(fader => {
+    appearOnScroll.observe(fader);
+});
+
+function showMessage(){
+    alert("Success is built with discipline, passion, and never giving up!");
+}
+</script>
+
+</body>
+</html>
